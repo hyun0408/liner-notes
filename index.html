@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://*.scdn.co https://*.spotifycdn.com; manifest-src 'self'; worker-src 'self'; connect-src 'self' https://accounts.spotify.com https://api.spotify.com https://lrclib.net https://translate.googleapis.com https://generativelanguage.googleapis.com https://api.anthropic.com https://ko.wikipedia.org https://en.wikipedia.org; base-uri 'none'; form-action 'none'">
+<title>Liner Notes</title>
+<meta name="theme-color" content="#121212">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Liner Notes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="robots" content="noindex">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" href="icon-180.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+  <section id="welcome" hidden>
+    <img src="icon-512.png" alt="" width="112" height="112">
+    <h1>Liner Notes</h1>
+    <p>스포티파이에서 듣는 노래의 가사와 한글 번역을 보여줍니다.</p>
+    <button id="login" class="big">스포티파이로 로그인</button>
+    <p id="install" class="small" hidden>먼저 사파리의 공유 버튼을 누르고 <b>홈 화면에 추가</b>한 뒤, 홈 화면의 아이콘으로 열어 로그인하세요.</p>
+    <p id="loginError" class="small" role="alert"></p>
+  </section>
+  <main id="main" hidden>
+    <header>
+      <img id="art" alt="">
+      <div id="names"><a id="title" target="_blank" rel="noopener"></a><div id="sub"><span id="artist"></span><button id="dot" hidden aria-label="번역 상태"></button></div></div>
+      <button id="bSync" class="ic" aria-label="싱크 맞추기"></button>
+      <button id="bSet" class="ic" aria-label="설정"></button>
+    </header>
+    <div id="lyrics" tabindex="-1"></div>
+    <footer>
+      <div id="seek" role="slider" tabindex="0" aria-label="재생 위치" aria-valuemin="0"><div id="bar"><div id="fill"></div><div id="knob"></div></div></div>
+      <div id="times"><span id="t0">0:00</span><span id="t1">0:00</span></div>
+      <nav>
+        <button id="bMini" class="ic" aria-label="한 줄로 크게 보기"></button>
+        <button id="bExp" class="ic" aria-label="지금 줄 뜻풀이"></button>
+        <button id="bPrev" class="ic" aria-label="이전 곡"></button>
+        <button id="bPlay" aria-label="재생"></button>
+        <button id="bNext" class="ic" aria-label="다음 곡"></button>
+        <button id="bInfo" class="ic" aria-label="노래의 의미와 가수 소개"></button>
+        <button id="bTurn" class="ic" aria-label="화면 눕히기"></button>
+      </nav>
+    </footer>
+  </main>
+  <div id="shade" hidden></div>
+  <section id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle" hidden>
+    <div id="sheetHead"><h2 id="sheetTitle" tabindex="-1"></h2><button id="sheetClose" class="ic" aria-label="닫기"></button></div>
+    <div id="sheetBody"></div>
+  </section>
+  <div id="toast" role="status"></div>
+</div>
+<script src="app.js"></script>
+</body>
+</html>
